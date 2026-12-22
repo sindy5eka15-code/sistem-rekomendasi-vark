@@ -16,6 +16,11 @@
 <div class="box">
     <h1>Kelola Materi</h1>
 
+    <form action="{{ route('logout') }}" method="POST" style="text-align: right">
+        @csrf
+        <button>Logout</button>
+    </form>
+
     @if (session('sukses'))
         <p style="color: green">{{ session('sukses') }}</p>
     @endif
