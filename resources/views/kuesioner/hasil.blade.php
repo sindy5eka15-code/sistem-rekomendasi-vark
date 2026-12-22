@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -48,10 +47,6 @@
 
         .rekomendasi h3 {
             color: #5143a5;
-        }
-
-        .rekomendasi li {
-            margin-bottom: 10px;
         }
 
         a {
@@ -122,68 +117,25 @@
 
     <h2>Rekomendasi Materi Belajar</h2>
 
-    @php
-        $rekomendasi = [
-            'V' => [
-                'nama' => 'Visual',
-                'materi' => [
-                    'Materi pembelajaran menggunakan gambar dan ilustrasi.',
-                    'Materi dalam bentuk diagram dan peta konsep.',
-                    'Video pembelajaran dengan tampilan visual.',
-                    'Infografis untuk menjelaskan konsep pembelajaran.'
-                ]
-            ],
-
-            'A' => [
-                'nama' => 'Aural',
-                'materi' => [
-                    'Materi pembelajaran dalam bentuk audio.',
-                    'Video pembelajaran dengan penjelasan lisan.',
-                    'Rekaman penjelasan materi.',
-                    'Materi melalui diskusi dan tanya jawab.'
-                ]
-            ],
-
-            'R' => [
-                'nama' => 'Read/Write',
-                'materi' => [
-                    'Materi pembelajaran dalam bentuk modul teks.',
-                    'Buku dan artikel pembelajaran.',
-                    'Ringkasan materi tertulis.',
-                    'Dokumen pembelajaran dan catatan.'
-                ]
-            ],
-
-            'K' => [
-                'nama' => 'Kinesthetic',
-                'materi' => [
-                    'Materi pembelajaran berbasis praktik langsung.',
-                    'Tutorial dan demonstrasi penggunaan aplikasi.',
-                    'Latihan soal dan studi kasus.',
-                    'Proyek atau simulasi pembelajaran.'
-                ]
-            ]
-        ];
-    @endphp
-
-    @foreach ($hasil as $kategori)
+    @forelse ($materis as $materi)
 
         <div class="rekomendasi">
+            <h3>{{ $materi->judul }}</h3>
+            <p>{{ $materi->deskripsi }}</p>
+            <p>
+                {{ $materi->gaya_belajar }} | {{ $materi->format }} |
+                {{ $materi->tingkat }} | {{ $materi->topik }}
+            </p>
+            <p>Nilai kemiripan: <b>{{ number_format($materi->kemiripan, 2) }}</b></p>
 
-            <h3>
-                Rekomendasi untuk gaya belajar
-                {{ $rekomendasi[$kategori]['nama'] }}
-            </h3>
-
-            <ul>
-                @foreach ($rekomendasi[$kategori]['materi'] as $materi)
-                    <li>{{ $materi }}</li>
-                @endforeach
-            </ul>
-
+            @if ($materi->link_materi)
+                <a href="{{ $materi->link_materi }}" target="_blank">Buka Materi</a>
+            @endif
         </div>
 
-    @endforeach
+    @empty
+        <p>Belum ada materi yang sesuai.</p>
+    @endforelse
 
     <a href="{{ route('home') }}">Kembali ke Beranda</a>
 
