@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\AuthController;
+use App\Models\HasilKuesioner;
 use App\Services\RekomendasiService;
 use Spatie\Permission\Middleware\RoleMiddleware;
 
@@ -68,6 +69,15 @@ Route::post('/kuesioner/proses', function (Request $request) {
 
     // Rekomendasi materi dengan Cosine Similarity
     $materis = (new RekomendasiService())->hitung($skor);
+
+    // Simpan riwayat hasil
+    HasilKuesioner::create([
+        'v' => $skor['V'],
+        'a' => $skor['A'],
+        'r' => $skor['R'],
+        'k' => $skor['K'],
+        'hasil' => implode(', ', $hasil),
+    ]);
 
     // Menampilkan halaman hasil
     return view('kuesioner.hasil', compact('skor', 'hasil', 'materis'));
@@ -163,4 +173,11 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
     Route::resource('kelola-materi', MateriController::class)
         ->parameters(['kelola-materi' => 'materi'])
         ->except('show');
+
+    // Riwayat hasil kuesioner
+    Route::get('/riwayat', function () {
+        return view('riwayat.index', [
+            'riwayat' => HasilKuesioner::latest()->paginate(10),
+        ]);
+    });
 });
