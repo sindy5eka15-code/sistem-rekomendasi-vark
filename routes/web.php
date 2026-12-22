@@ -4,7 +4,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MateriController;
+use App\Http\Controllers\AuthController;
 use App\Services\RekomendasiService;
+use Spatie\Permission\Middleware\RoleMiddleware;
 
 // Halaman Welcome
 Route::get('/', function () {
@@ -145,9 +147,20 @@ Route::get('/materi/{kategori}', function ($kategori) {
 
 
 // ========================================
-// KELOLA MATERI (CRUD)
+// LOGIN
 // ========================================
 
-Route::resource('kelola-materi', MateriController::class)
-    ->parameters(['kelola-materi' => 'materi'])
-    ->except('show');
+Route::get('/login', [AuthController::class, 'form'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+// ========================================
+// KELOLA MATERI (khusus admin)
+// ========================================
+
+Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function () {
+    Route::resource('kelola-materi', MateriController::class)
+        ->parameters(['kelola-materi' => 'materi'])
+        ->except('show');
+});
