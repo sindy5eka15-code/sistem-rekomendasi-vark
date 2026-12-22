@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MateriController;
+use App\Services\RekomendasiService;
 
 // Halaman Welcome
 Route::get('/', function () {
@@ -63,8 +64,11 @@ Route::post('/kuesioner/proses', function (Request $request) {
         })
     );
 
+    // Rekomendasi materi dengan Cosine Similarity
+    $materis = (new RekomendasiService())->hitung($skor);
+
     // Menampilkan halaman hasil
-    return view('kuesioner.hasil', compact('skor', 'hasil'));
+    return view('kuesioner.hasil', compact('skor', 'hasil', 'materis'));
 
 })->name('kuesioner.proses');
 
