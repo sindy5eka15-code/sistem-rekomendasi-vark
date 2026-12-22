@@ -6,5 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Materi extends Model
 {
-    //
+    protected $fillable = [
+    'judul', 'deskripsi', 'gaya_belajar', 'link_materi',
+    'format', 'tingkat', 'topik',
+];
 }

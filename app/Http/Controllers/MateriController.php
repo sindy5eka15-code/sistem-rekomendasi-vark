@@ -2,64 +2,55 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MateriRequest;
 use App\Models\Materi;
 use Illuminate\Http\Request;
 
 class MateriController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $materis = Materi::when($request->cari, function ($query, $cari) {
+                $query->where('judul', 'like', "%{$cari}%");
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('materi.index', compact('materis'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('materi.form', ['materi' => new Materi()]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(MateriRequest $request)
     {
-        //
+        Materi::create($request->validated());
+
+        return redirect()->route('kelola-materi.index')
+            ->with('sukses', 'Materi berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Materi $materi)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Materi $materi)
     {
-        //
+        return view('materi.form', compact('materi'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Materi $materi)
+    public function update(MateriRequest $request, Materi $materi)
     {
-        //
+        $materi->update($request->validated());
+
+        return redirect()->route('kelola-materi.index')
+            ->with('sukses', 'Materi berhasil diubah.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Materi $materi)
     {
-        //
+        $materi->delete();
+
+        return redirect()->route('kelola-materi.index')
+            ->with('sukses', 'Materi berhasil dihapus.');
     }
 }

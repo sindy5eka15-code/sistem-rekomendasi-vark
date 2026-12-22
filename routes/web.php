@@ -1,9 +1,9 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MateriController;
 
 // Halaman Welcome
 Route::get('/', function () {
@@ -48,11 +48,8 @@ Route::post('/kuesioner/proses', function (Request $request) {
 
     // Menghitung skor setiap gaya belajar
     foreach ($request->jawaban as $pilihan) {
-
         foreach ($pilihan as $kategori) {
-
             $skor[$kategori]++;
-
         }
     }
 
@@ -70,3 +67,83 @@ Route::post('/kuesioner/proses', function (Request $request) {
     return view('kuesioner.hasil', compact('skor', 'hasil'));
 
 })->name('kuesioner.proses');
+
+
+// ========================================
+// HALAMAN DETAIL MATERI BELAJAR VARK
+// ========================================
+
+Route::get('/materi/{kategori}', function ($kategori) {
+
+    $materi = [
+
+        // Materi Visual
+        'visual' => [
+            'nama' => 'Visual',
+            'deskripsi' => 'Belajar melalui gambar, diagram, warna, dan ilustrasi.',
+            'daftar' => [
+                'Pengertian dan konsep dasar materi',
+                'Memahami materi melalui diagram',
+                'Membuat peta konsep pembelajaran',
+                'Menggunakan infografis untuk memahami informasi',
+            ],
+        ],
+
+        // Materi Aural
+        'aural' => [
+            'nama' => 'Aural',
+            'deskripsi' => 'Belajar melalui pendengaran, penjelasan lisan, dan diskusi.',
+            'daftar' => [
+                'Mendengarkan penjelasan materi',
+                'Mengikuti diskusi pembelajaran',
+                'Mendengarkan rekaman pembelajaran',
+                'Menjelaskan kembali materi secara lisan',
+            ],
+        ],
+
+        // Materi Read/Write
+        'read-write' => [
+            'nama' => 'Read/Write',
+            'deskripsi' => 'Belajar melalui membaca dan menulis informasi.',
+            'daftar' => [
+                'Membaca modul pembelajaran',
+                'Membaca buku dan artikel',
+                'Membuat rangkuman materi',
+                'Menyusun catatan pembelajaran',
+            ],
+        ],
+
+        // Materi Kinesthetic
+        'kinesthetic' => [
+            'nama' => 'Kinesthetic',
+            'deskripsi' => 'Belajar melalui praktik dan pengalaman langsung.',
+            'daftar' => [
+                'Melakukan praktik langsung',
+                'Mengerjakan latihan soal',
+                'Mempelajari studi kasus',
+                'Melakukan simulasi pembelajaran',
+            ],
+        ],
+
+    ];
+
+    // Memeriksa kategori materi
+    if (!array_key_exists($kategori, $materi)) {
+        abort(404);
+    }
+
+    // Menampilkan halaman detail materi
+    return view('materi.detail', [
+        'dataMateri' => $materi[$kategori]
+    ]);
+
+})->name('materi.detail');
+
+
+// ========================================
+// KELOLA MATERI (CRUD)
+// ========================================
+
+Route::resource('kelola-materi', MateriController::class)
+    ->parameters(['kelola-materi' => 'materi'])
+    ->except('show');
