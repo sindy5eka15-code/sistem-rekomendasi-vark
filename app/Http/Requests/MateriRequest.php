@@ -27,7 +27,7 @@ class MateriRequest extends FormRequest
             'deskripsi'    => ['required', 'string'],
             'gaya_belajar' => ['required', 'in:Visual,Aural,Read/Write,Kinesthetic'],
             'link_materi'  => ['nullable', 'url', 'max:255'],
-            'format'       => ['required', 'in:video,pdf,infografis'],
+            'format'       => ['required', 'exists:formats,nama'],
             'tingkat'      => ['required', 'in:pemula,menengah,lanjut'],
             'topik'        => ['required', 'exists:topiks,nama'],
         ];

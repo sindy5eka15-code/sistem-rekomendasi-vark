@@ -36,7 +36,7 @@
 
         @foreach ([
             'gaya_belajar' => ['Visual', 'Aural', 'Read/Write', 'Kinesthetic'],
-            'format' => ['video', 'pdf', 'infografis'],
+            'format' => \App\Models\Format::orderBy('nama')->pluck('nama'),
             'tingkat' => ['pemula', 'menengah', 'lanjut'],
             'topik' => \App\Models\Topik::orderBy('nama')->pluck('nama'),
         ] as $nama => $pilihan)
