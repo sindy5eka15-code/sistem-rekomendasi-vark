@@ -38,7 +38,7 @@
             'gaya_belajar' => ['Visual', 'Aural', 'Read/Write', 'Kinesthetic'],
             'format' => ['video', 'pdf', 'infografis'],
             'tingkat' => ['pemula', 'menengah', 'lanjut'],
-            'topik' => ['HTML', 'CSS', 'JavaScript'],
+            'topik' => \App\Models\Topik::orderBy('nama')->pluck('nama'),
         ] as $nama => $pilihan)
             <label>{{ ucwords(str_replace('_', ' ', $nama)) }}</label>
             <select name="{{ $nama }}">
