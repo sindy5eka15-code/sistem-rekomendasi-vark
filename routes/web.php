@@ -186,3 +186,9 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
     Route::get('/riwayat/ekspor', [RiwayatController::class, 'ekspor'])->name('riwayat.ekspor');
 });
+
+// Kelola format (khusus admin)
+Route::resource('kelola-format', \App\Http\Controllers\FormatController::class)
+    ->parameters(['kelola-format' => 'format'])
+    ->only(['index', 'store', 'update', 'destroy'])
+    ->middleware(['auth', RoleMiddleware::class . ':admin']);
