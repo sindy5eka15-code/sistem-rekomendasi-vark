@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RiwayatController;
 use App\Models\HasilKuesioner;
 use App\Services\RekomendasiService;
 use Spatie\Permission\Middleware\RoleMiddleware;
@@ -166,18 +167,16 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
 // ========================================
-// KELOLA MATERI (khusus admin)
+// KHUSUS ADMIN
 // ========================================
 
 Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function () {
+    // Kelola materi (CRUD)
     Route::resource('kelola-materi', MateriController::class)
         ->parameters(['kelola-materi' => 'materi'])
         ->except('show');
 
-    // Riwayat hasil kuesioner
-    Route::get('/riwayat', function () {
-        return view('riwayat.index', [
-            'riwayat' => HasilKuesioner::latest()->paginate(10),
-        ]);
-    });
+    // Laporan riwayat dan ekspor CSV
+    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
+    Route::get('/riwayat/ekspor', [RiwayatController::class, 'ekspor'])->name('riwayat.ekspor');
 });
