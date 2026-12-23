@@ -14,14 +14,29 @@
 </head>
 <body>
 <div class="box">
-    <h1>Riwayat Hasil Kuesioner</h1>
-    <a href="{{ route('kelola-materi.index') }}">Kelola Materi</a>
+    <h1>Laporan Riwayat Hasil</h1>
+    <p><a href="{{ route('kelola-materi.index') }}">Kelola Materi</a></p>
+
+    <form method="GET">
+        Gaya:
+        <select name="gaya">
+            <option value="">Semua</option>
+            @foreach (['V' => 'Visual', 'A' => 'Aural', 'R' => 'Read/Write', 'K' => 'Kinesthetic'] as $kode => $nama)
+                <option value="{{ $kode }}" @selected(request('gaya') == $kode)>{{ $nama }}</option>
+            @endforeach
+        </select>
+        Dari: <input type="date" name="dari" value="{{ request('dari') }}">
+        Sampai: <input type="date" name="sampai" value="{{ request('sampai') }}">
+        <button>Filter</button>
+    </form>
+
+    <p><a href="{{ route('riwayat.ekspor', request()->query()) }}">Ekspor CSV</a></p>
 
     <table>
-        <tr><th>Waktu (UTC)</th><th>V</th><th>A</th><th>R</th><th>K</th><th>Hasil</th></tr>
+        <tr><th>Waktu (WIB)</th><th>V</th><th>A</th><th>R</th><th>K</th><th>Hasil</th></tr>
         @forelse ($riwayat as $item)
             <tr>
-                <td>{{ $item->created_at->format('d-m-Y H:i') }}</td>
+                <td>{{ $item->created_at->timezone('Asia/Jakarta')->format('d-m-Y H:i') }}</td>
                 <td>{{ $item->v }}</td>
                 <td>{{ $item->a }}</td>
                 <td>{{ $item->r }}</td>
@@ -29,7 +44,7 @@
                 <td>{{ $item->hasil }}</td>
             </tr>
         @empty
-            <tr><td colspan="6">Belum ada riwayat.</td></tr>
+            <tr><td colspan="6">Tidak ada data.</td></tr>
         @endforelse
     </table>
 
