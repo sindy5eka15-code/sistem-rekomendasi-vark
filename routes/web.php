@@ -6,6 +6,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RiwayatController;
+use App\Http\Controllers\TopikController;
 use App\Models\HasilKuesioner;
 use App\Services\RekomendasiService;
 use Spatie\Permission\Middleware\RoleMiddleware;
@@ -175,6 +176,11 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
     Route::resource('kelola-materi', MateriController::class)
         ->parameters(['kelola-materi' => 'materi'])
         ->except('show');
+
+    // Kelola topik (CRUD)
+    Route::resource('kelola-topik', TopikController::class)
+        ->parameters(['kelola-topik' => 'topik'])
+        ->only(['index', 'store', 'update', 'destroy']);
 
     // Laporan riwayat dan ekspor CSV
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');

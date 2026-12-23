@@ -12,7 +12,7 @@ class MateriRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true; // nanti dibatasi untuk admin
+        return true; // route sudah dibatasi untuk admin
     }
 
     /**
@@ -29,7 +29,7 @@ class MateriRequest extends FormRequest
             'link_materi'  => ['nullable', 'url', 'max:255'],
             'format'       => ['required', 'in:video,pdf,infografis'],
             'tingkat'      => ['required', 'in:pemula,menengah,lanjut'],
-            'topik'        => ['required', 'in:HTML,CSS,JavaScript'],
+            'topik'        => ['required', 'exists:topiks,nama'],
         ];
     }
 }
